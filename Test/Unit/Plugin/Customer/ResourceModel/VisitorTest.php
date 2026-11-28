@@ -42,6 +42,39 @@ final class VisitorTest extends TestCase
         $this->assertNull($visitor->getId());
     }
 
+    public function testAroundSaveCallsProceedWithEmptySessionId(): void
+    {
+        $subject = $this->createMock(VisitorResourceModel::class);
+        $visitor = $this->createVisitor('');
+        $proceededWith = null;
+        $proceed = function (AbstractModel $object) use (&$proceededWith, $subject): VisitorResourceModel {
+            $proceededWith = $object;
+            return $subject;
+        };
+
+        $this->createPlugin()->aroundSave($subject, $proceed, $visitor);
+        $this->assertSame($visitor, $proceededWith);
+    }
+
+    public function testAroundSaveOverwritesExistingVisitorId(): void
+    {
+        $visitor = $this->createVisitor('existing-session-id');
+        $visitor->setId(12345);
+        $this->save($visitor);
+
+        $expectedId = max((int)hexdec(substr(hash_hmac('sha256', 'existing-session-id', self::SECRET), 0, 8)), 1);
+        $this->assertSame($expectedId, $visitor->getId());
+    }
+
+    public function testAroundSaveSetsValidVisitorIdWithEmptySecret(): void
+    {
+        $visitor = $this->createVisitor('abc123');
+        $this->save($visitor, '');
+
+        $this->assertGreaterThanOrEqual(1, $visitor->getId());
+        $this->assertLessThanOrEqual(4294967295, $visitor->getId());
+    }
+
     #[DataProvider('getSessionIds')]
     public function testAroundSaveSetsValidVisitorId(string $sessionId): void
     {
