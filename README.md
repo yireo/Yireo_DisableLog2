@@ -52,6 +52,9 @@ We also recommend to enable `session.use_strict_mode = 1` in your PHP configurat
 
 If a visitor does not have a session ID (which normally does not happen in the storefront), the visitor is saved as usual, so that it gets a unique visitor ID.
 
+## Logging out other sessions after a password change
+When a customer changes or resets the password, the Magento core logs out all other sessions of this customer. For this, the core compares the time of the password change with the creation time of the session, which is normally stored in the table `customer_visitor`. Because this table is no longer written, this module keeps this creation time (the time of the last login) in the session instead. So, other sessions are still logged out after a password change.
+
 ## Installation
 ### Instructions for using composer
 Use composer to install this extension. First make sure that Magento is installed via composer, and that there is a valid `composer.json` file present. Next, install our module using the following command:
