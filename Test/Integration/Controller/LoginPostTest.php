@@ -16,6 +16,7 @@ use Magento\TestFramework\Fixture\DataFixture;
 use Magento\TestFramework\Fixture\DataFixtureStorageManager;
 use Magento\TestFramework\Helper\Bootstrap;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 /**
  * @magentoAppArea frontend
@@ -87,7 +88,12 @@ final class LoginPostTest extends TestCase
 
     private function getCustomer(): CustomerModel
     {
-        return DataFixtureStorageManager::getStorage()->get('customer');
+        $customer = DataFixtureStorageManager::getStorage()->get('customer');
+        if (!$customer instanceof CustomerModel) {
+            throw new RuntimeException('Customer fixture is not a customer model');
+        }
+
+        return $customer;
     }
 
     private function countRows(string $table, ?string $column = null, ?int $value = null): int

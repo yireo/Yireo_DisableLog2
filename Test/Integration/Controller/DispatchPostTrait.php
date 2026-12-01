@@ -9,6 +9,7 @@ use Magento\Framework\App\RequestInterface;
 use Magento\Framework\App\ResponseInterface;
 use Magento\Framework\Data\Form\FormKey;
 use Magento\TestFramework\Helper\Bootstrap;
+use Magento\TestFramework\ObjectManager as TestObjectManager;
 use RuntimeException;
 
 /**
@@ -20,6 +21,10 @@ trait DispatchPostTrait
     private function dispatchPost(string $uri, array $postValues): void
     {
         $objectManager = Bootstrap::getObjectManager();
+        if (!$objectManager instanceof TestObjectManager) {
+            throw new RuntimeException('Object manager is not the test framework object manager');
+        }
+
         $objectManager->removeSharedInstance(ResponseInterface::class);
         $objectManager->removeSharedInstance(RequestInterface::class);
 
