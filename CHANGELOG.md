@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 10 December 2026
+### Fixed
+- Other sessions of a customer were not logged out after a password change, because the core session cutoff check relies on the visitor creation time in customer_visitor, which this module no longer writes; the creation time is now kept in the session instead
+
 ## [0.1.0] - 25 November 2026
 ### Added
 - New setting "Keep customer login and logout times" (Customers > Customer Configuration > Yireo DisableLog2, default No) to keep the login audit trail while visitor logging stays disabled
