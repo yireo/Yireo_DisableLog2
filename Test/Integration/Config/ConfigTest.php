@@ -20,6 +20,7 @@ final class ConfigTest extends TestCase
 
     /**
      * @magentoConfigFixture default/customer/disable_log2/keep_customer_log 1
+     * @magentoConfigFixture current_store customer/disable_log2/keep_customer_log 1
      */
     public function testKeepCustomerLogCanBeEnabled(): void
     {

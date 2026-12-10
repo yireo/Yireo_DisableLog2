@@ -62,6 +62,7 @@ final class LoginPostTest extends TestCase
     #[
         Config('customer/captcha/enable', 0, ScopeInterface::SCOPE_STORE),
         Config('customer/disable_log2/keep_customer_log', 1),
+        Config('customer/disable_log2/keep_customer_log', 1, ScopeInterface::SCOPE_STORE),
         DataFixture(Customer::class, as: 'customer')
     ]
     public function testLoginWritesCustomerLogWhenKept(): void
