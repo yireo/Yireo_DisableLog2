@@ -35,8 +35,8 @@
         }
     ],
     "tests": {
-        "unit": 9,
-        "integration": 6,
+        "unit": 22,
+        "integration": 24,
         "functional": 0
     }
 }
